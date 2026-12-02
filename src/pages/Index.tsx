@@ -95,7 +95,14 @@ function FeaturedHero() {
   const { data: film, isLoading } = useFeaturedFilm();
 
   if (isLoading) {
-    return <div className="w-full aspect-video bg-card" />;
+    return (
+      <>
+        <div className="w-full aspect-video bg-card lg:hidden" />
+        <div className="hidden lg:block container px-4 pt-8">
+          <div className="ml-auto w-4/5 aspect-video rounded-[8px] bg-card" />
+        </div>
+      </>
+    );
   }
   if (!film) return null;
 
@@ -106,8 +113,39 @@ function FeaturedHero() {
     genre ? GENRE_LABELS[genre] : null,
   ].filter(Boolean).join(' · ');
 
+  const watchHref = `/films/${film.slug}`;
+
   return (
-    <section className="relative w-full">
+    <>
+    {/* Desktop (≥1024px) : deux colonnes, texte à gauche, image à droite, sans fondu */}
+    {/* pt-8 = 32px sous le header (64px) → l'image commence à 96px, sous le dock flottant (~86px) */}
+    <section className="hidden lg:block container px-4 pt-8">
+      <div className="relative">
+        {/* Image : 4/5 de la largeur, calée à droite, toujours en 16:9 (aucun recadrage) */}
+        <Link to={watchHref} aria-label={`Watch ${getFilmTitle(film)}`} className="block relative ml-auto w-4/5 aspect-video rounded-[8px] overflow-hidden bg-card">
+          {film.thumbnail_url && <HeroImage src={film.thumbnail_url} />}
+          {/* Léger dégradé sur le côté gauche : l'image se fond dans le fond de page */}
+          <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-background/90 via-background/40 to-transparent" />
+        </Link>
+        {/* Texte à gauche, centré verticalement, qui déborde légèrement sur le dégradé */}
+        <div className="absolute left-0 top-1/2 -translate-y-1/2 max-w-[36%] [text-shadow:0_1px_2px_rgba(0,0,0,0.9),0_2px_12px_rgba(0,0,0,0.7)]">
+          <p className="text-sm text-muted-foreground mb-2">Film of the day</p>
+          <h1 className="font-display text-5xl font-semibold leading-tight text-white mb-3 line-clamp-3">
+            {getFilmTitle(film)}
+          </h1>
+          <p className="text-base text-muted-foreground">{details}</p>
+          <Link
+            to={watchHref}
+            className="mt-4 inline-flex items-center h-12 px-8 rounded-[6px] bg-primary text-primary-foreground text-base font-medium hover:opacity-90 transition-opacity"
+          >
+            Watch
+          </Link>
+        </div>
+      </div>
+    </section>
+
+    {/* Mobile et tablette (<1024px) : inchangé */}
+    <section className="relative w-full lg:hidden">
       {/* Image toujours en 16:9 = format natif des miniatures : aucun zoom ni recadrage */}
       <div className="relative w-full aspect-video overflow-hidden bg-card">
         {film.thumbnail_url && <HeroImage src={film.thumbnail_url} />}
@@ -135,6 +173,7 @@ function FeaturedHero() {
         </div>
       </div>
     </section>
+    </>
   );
 }
 
@@ -199,7 +238,7 @@ const Index = () => {
 
       {/* Accroche : 24px sous le texte du hero (pt-12 = 24px de débordement + 24px sur mobile) ;
           pb-4 + py-4 de la section suivante = 32px avant "Popular" */}
-      <div className="container px-4 pt-12 md:pt-6 pb-4">
+      <div className="container px-4 pt-12 md:pt-6 lg:pt-12 pb-4">
         <p className="font-display text-[30px] font-semibold leading-tight text-white max-w-2xl">
           Discover the best short films.
         </p>
