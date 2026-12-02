@@ -10,6 +10,7 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { SplashScreen } from "@/components/layout/SplashScreen";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { DesktopDock } from "@/components/layout/DesktopDock";
+import { DesktopHeader } from "@/components/layout/DesktopHeader";
 import { Analytics } from '@vercel/analytics/react';
 
 const Index = lazy(() => import("./pages/Index"));
@@ -102,6 +103,7 @@ const App = () => {
             <Sonner />
             <BrowserRouter>
               <ScrollManager />
+              <DesktopHeader />
               <DesktopDock />
               <BottomNav />
               <AnimatedRoutes />

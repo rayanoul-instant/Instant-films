@@ -22,7 +22,7 @@ export function DesktopDock() {
   };
 
   return (
-    <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50 hidden md:flex">
+    <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50 hidden md:flex lg:hidden">
       <div
         className="flex items-center gap-3 rounded-[24px] px-4 py-2 relative"
         style={{

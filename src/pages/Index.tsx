@@ -228,7 +228,8 @@ const Index = () => {
   return (
     <Layout>
       {/* Header : petit logo à gauche uniquement */}
-      <header className="container px-4 h-14 md:h-16 flex items-center">
+      {/* Masqué en desktop : le logo est dans le DesktopHeader */}
+      <header className="container px-4 h-14 md:h-16 flex items-center lg:hidden">
         <Link to="/" aria-label="Instant Films home">
           <img src={logoInstant} alt="Instant Films" className="h-12 md:h-14 object-contain" />
         </Link>

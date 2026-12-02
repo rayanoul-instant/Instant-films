@@ -34,6 +34,12 @@ export default function SearchPage() {
   const [category, setCategory] = useState<'movies' | 'users'>('movies');
   const [userTab, setUserTab] = useState<'all' | 'friends'>('all');
 
+  // Suit la recherche lancée depuis le header desktop quand on est déjà sur /search
+  const urlSearch = searchParams.get('search') || '';
+  useEffect(() => {
+    setSearch((prev) => (prev === urlSearch ? prev : urlSearch));
+  }, [urlSearch]);
+
   const navType = useNavigationType();
 
   const { data: films, isLoading } = useFilms({
